@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="header">
+    <a href="javascript:history.back()" style="text-decoration: none; color: #525866;">&larr; Go Back</a>
+    <div style="display: flex; gap: 10px;">
+        {% if note %}
+            {% if note.is_archived %}
+                <a href="{% url 'unarchive_note_action' note.pk %}" class="btn btn-secondary">Unarchive</a>
+            {% else %}
+                <a href="{% url 'archive_note_action' note.pk %}" class="btn btn-secondary">Archive</a>
+            {% endif %}
+            <a href="{% url 'delete_note' note.pk %}" class="btn btn-danger">Delete</a>
+        {% endif %}
+        <button form="note-form" type="submit" class="btn">Save Note</button>
+    </div>
+</div>
+
+<h1>{{ title }}</h1>
+
+<form id="note-form" method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        {{ form.title }}
+    </div>
+    <div class="form-group">
+        <label style="font-size: 0.9rem; color: #666;">Tags:</label>
+        {{ form.tag_input }}
+    </div>
+    <div class="form-group">
+        <label style="font-size: 0.9rem; color: #666;">Last edited: {% if note %}{{ note.last_updated }}{% else %}Not saved yet{% endif %}</label>
+    </div>
+    <div class="form-group">
+        {{ form.content }}
+    </div>
+</form>
+{% endblock %}

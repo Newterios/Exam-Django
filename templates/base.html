@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notes App</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <aside class="sidebar">
+        <div class="logo">Notes</div>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>All Notes</a>
+            <a href="{% url 'archived_notes' %}" {% if request.resolver_match.url_name == 'archived_notes' %}class="active"{% endif %}>Archived Notes</a>
+        </nav>
+        <div style="margin-top: 30px; font-size: 0.9rem; color: #999;">Tags</div>
+        <nav class="nav-links">
+            {% for tag in tags %}
+                <a href="{% url 'notes_by_tag' tag.name %}">{{ tag.name }}</a>
+            {% endfor %}
+        </nav>
+        <div style="margin-top: auto;">
+            <a href="{% url 'settings' %}">Settings</a>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" style="background:none; border:none; color:#525866; cursor:pointer; padding:10px 15px;">Logout</button>
+            </form>
+        </div>
+    </aside>
+    {% endif %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

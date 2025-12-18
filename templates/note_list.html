@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="header">
+    <h1>{{ page_title }}</h1>
+
+    {% if request.resolver_match.url_name != 'archived_notes' %}
+        <a href="{% url 'create_note' %}" class="btn">
+            + Create New Note
+        </a>
+    {% endif %}
+</div>
+
+<div class="note-grid">
+    {% for note in notes %}
+    <a href="{% url 'edit_note' note.pk %}" class="note-card">
+        <h3>{{ note.title }}</h3>
+        <div class="note-tags">
+            {% for tag in note.tags.all %}
+                <span>{{ tag.name }}</span>
+            {% endfor %}
+        </div>
+        <span class="note-date">Last edited: {{ note.last_updated|date:"d M Y" }}</span>
+    </a>
+    {% empty %}
+        <div style="grid-column: 1 / -1; text-align: center; margin-top: 50px; padding: 40px; background: white; border-radius: 12px; border: 1px dashed #E0E4EA;">
+            <p style="color: #666; font-size: 1.1rem;">You don't have any notes yet.</p>
+            {% if request.resolver_match.url_name != 'archived_notes' %}
+                <a href="{% url 'create_note' %}" class="btn" style="margin-top: 10px;">Create your first note</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
